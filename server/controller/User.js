@@ -59,42 +59,27 @@ console.log("token ", token)
   }
 };
 
-// NORMAL PASSWORD LOGIN
 export const Login = async (req, res) => {
   try {
     const { email, password } = req.body;
-
     const userInDb = await UserModel.findOne({ email });
-
     if (!userInDb) {
       return res.status(404).send({ message: "User not found!" });
     }
-
     const isMatch = await bcrypt.compare(password, userInDb.password);
-
     if (!isMatch) {
       return res.status(401).send({ message: "Invalid email or password!" });
     }
-
     if (userInDb.isLocked) {
       return res.status(403).send({
         message: "Your account is locked by admin",
       });
     }
-
-
     const token = generateToken(userInDb);
-    // const token = jwt.sign(
-    //   { id: userInDb._id, role: userInDb.role },
-    //   process.env.SECRET_KEY,
-    //   { expiresIn: "1h" },
-    // );
-
     res.cookie("token", token, {
       httpOnly: true,
       maxAge: 3600000,
     });
-
     return res.status(200).send({
       message: "Login successful",
       user: {

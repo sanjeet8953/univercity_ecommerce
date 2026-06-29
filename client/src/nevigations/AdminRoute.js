@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 
 function AdminRoute({ children }) {
   const { isLoggedIn, role } = useSelector((state) => state.auth);
-
+debugger
   if (!isLoggedIn) {
     return <Navigate to="/login" replace />;
   }

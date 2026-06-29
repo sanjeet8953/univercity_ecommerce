@@ -1,5 +1,7 @@
 .App {
-  text-align: center;
+  text-align: center; /* remove this too if you want left-aligned cards */
+  padding: 0;
+  margin: 0;
 }
 .App-logo {
   height: 40vmin;
@@ -359,4 +361,3 @@
   background: #0d6efd;
   color: #ffffff;
 }
-

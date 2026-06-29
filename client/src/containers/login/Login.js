@@ -25,6 +25,7 @@ function Login() {
           }),
         );
         localStorage.setItem("token", res.data.token);
+        localStorage.setItem('role',res.data.user.role)
         if (res.data.user.role.toLowerCase() === "admin") {
           navigate("/admin");
         } else {

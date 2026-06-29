@@ -33,6 +33,15 @@ import {
   VerifyOtpLogin,
   VerifyEmail,
 } from "./controller/User.js";
+import {
+  AddToCart,
+  GetCart,
+  RemoveFromCart,
+  GetCartCount,
+  CreateOrderFromCart,
+  UpdateCartQuantity,
+} from "./controller/cart.js";
+
 dotenv.config();
 
 const app = express();
@@ -56,10 +65,20 @@ const storageUniv = multer.diskStorage({
 const uploadUniv = multer({
   storage: storageUniv,
 });
-app.post("/university", uploadUniv.single("image"), CreateUniversity);
-app.put("/university", uploadUniv.single("image"), UpdateUniversity);
-app.delete("/university", DeleteUniversity);
-app.get("/university", GetUniversities);
+app.post(
+  "/university",
+  authMiddleware,
+  uploadUniv.single("image"),
+  CreateUniversity,
+);
+app.put(
+  "/university",
+  authMiddleware,
+  uploadUniv.single("image"),
+  UpdateUniversity,
+);
+app.delete("/university", authMiddleware, DeleteUniversity);
+app.get("/university", authMiddleware, GetUniversities);
 
 //department
 const storageDep = multer.diskStorage({
@@ -87,7 +106,7 @@ app.put(
 
 app.delete("/department", authMiddleware, DeleteDepartment);
 
-app.get("/department",authMiddleware, GetDepartmentsByUniversity);
+app.get("/department", authMiddleware, GetDepartmentsByUniversity);
 
 //product
 const storagePrd = multer.diskStorage({
@@ -103,9 +122,9 @@ const uploadsPrd = multer({
 app.post("/product", authMiddleware, uploadsPrd.array("images"), CreateProduct);
 app.put("/product", authMiddleware, uploadsPrd.array("images"), UpdateProduct);
 app.delete("/product", authMiddleware, authMiddleware, DeleteProduct);
-app.get("/product", authMiddleware,GetProductByDepartment);
-app.get("/productDetail",authMiddleware, GetProductDetails);
-app.put("/updateProductQty",authMiddleware, UpdateProductQty);
+app.get("/product", authMiddleware, GetProductByDepartment);
+app.get("/productDetail", authMiddleware, GetProductDetails);
+app.put("/updateProductQty", authMiddleware, UpdateProductQty);
 
 //User Module
 const storageUser = multer.diskStorage({
@@ -117,11 +136,18 @@ const storageUser = multer.diskStorage({
 const uploadUser = multer({ storage: storageUser });
 app.post("/register", uploadUser.single("profilePic"), Register);
 app.post("/login", Login);
-app.get("/users", authMiddleware,GetAllUsers);
+app.get("/users", authMiddleware, GetAllUsers);
 app.get("/verify-email/:token", VerifyEmail);
 app.put("/users/:id", authMiddleware, ToggleUserStatus);
 // app.post("/send-otp-login", SendOtpLogin);
 // app.post("/verify-otp-login", VerifyOtpLogin);
+
+app.post("/cart", authMiddleware, AddToCart);
+app.get("/cart", authMiddleware, GetCart);
+app.delete("/cart", authMiddleware, RemoveFromCart);
+app.get("/cart/count", authMiddleware, GetCartCount);
+app.post("/cart/checkout", authMiddleware, CreateOrderFromCart);
+app.put("/cart/UpdateCartQuantity", authMiddleware, UpdateCartQuantity);
 
 app.use(express.static("uploadsUnv"));
 app.use(express.static("uploadsDep"));

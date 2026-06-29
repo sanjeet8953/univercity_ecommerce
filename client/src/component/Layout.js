@@ -7,7 +7,7 @@ function Layout() {
   return (
     <>
       <Header /> {}
-      <div className="container mt-4">
+      <div>
         {}
         <Outlet />
       </div>

@@ -60,7 +60,7 @@ function Product() {
     try {
       const formData = new FormData();
       formData.append("name", form.name);
-      formData.append("description", form.description); // form.description);
+      formData.append("description", form.description); 
       formData.append("prices", form.prices);
       formData.append("qty", form.qty);
       formData.append("departmentId", query.get("id"));

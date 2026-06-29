@@ -10,7 +10,6 @@ export const authMiddleware = (req, res, next) => {
         message: "Token not found",
       });
     }
-
     const decoded = verifyToken(token);
 
     req.user = decoded;

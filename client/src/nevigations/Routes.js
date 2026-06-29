@@ -9,8 +9,11 @@ import Support from "../containers/support/Support";
 import DepartmentUser from "../containers/users/departmentUser/DepartmentUser";
 import Home from "../containers/users/home/Home";
 import ProductDetail from "../containers/users/productDetail/ProductDetail";
+import Checkout from "../containers/users/productDetail/Checkout";
+
 import ProductUser from "../containers/users/productUser/ProductUser";
-import VerifyEmail from "../containers/login/VerifyEmail"
+import VerifyEmail from "../containers/login/VerifyEmail";
+import Cart from "../containers/users/productDetail/cart";
 const ROUTES = {
   about: {
     name: "about",
@@ -19,6 +22,14 @@ const ROUTES = {
   contect: {
     name: "contect",
     component: <Contect />,
+  },
+  cart: {
+    name: "cart",
+    component: <Cart />,
+  },
+  checkout: {
+    name: "checkout",
+    component: <Checkout />,
   },
   support: {
     name: "support",

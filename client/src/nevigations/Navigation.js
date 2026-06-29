@@ -31,6 +31,8 @@ function Navigation() {
             path={ROUTES.contect.name}
             element={ROUTES.contect.component}
           />
+          <Route path={ROUTES.cart.name} element={ROUTES.cart.component}/>
+          <Route path={ROUTES.checkout.name}element={ROUTES.checkout.component}/>
           <Route
             path={ROUTES.support.name}
             element={ROUTES.support.component}

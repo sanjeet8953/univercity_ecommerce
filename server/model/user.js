@@ -56,14 +56,14 @@ const UserSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
-    isEmailVerified:{
-      type:Boolean,
-      defualt:false
-    }
+    isEmailVerified: {
+      type: Boolean,
+      defualt: false,
+    },
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 const UserModel = mongoose.model("user", UserSchema);
